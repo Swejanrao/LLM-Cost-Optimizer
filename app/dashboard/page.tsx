@@ -1,8 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getSupabase } from "@/lib/supabase-browser";
 
 const cards = [
   { href: "/intake", title: "Intake", text: "Describe your workload in plain English." },
@@ -11,28 +7,10 @@ const cards = [
 ];
 
 export default function Dashboard() {
-  const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    const listener = getSupabase()?.auth.onAuthStateChange((_event, session) =>
-      setEmail(session?.user.email ?? ""));
-    return () => listener?.data.subscription.unsubscribe();
-  }, []);
-
   return (
     <main className="min-h-screen bg-gray-50 px-5 py-10 text-gray-900">
       <div className="mx-auto max-w-4xl">
-        <nav className="flex flex-wrap items-center justify-between gap-3 text-sm">
-          <Link href="/" className="font-semibold text-blue-700">Home</Link>
-          {email ? (
-            <span>
-              {email}{" "}
-              <button onClick={() => getSupabase()?.auth.signOut()} className="underline">Log out</button>
-            </span>
-          ) : (
-            <Link href="/login" className="underline">Log in</Link>
-          )}
-        </nav>
+        <Link href="/" className="text-sm font-semibold text-blue-700">Home</Link>
         <h1 className="mt-8 text-3xl font-bold">Dashboard</h1>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {cards.map((card) => (
